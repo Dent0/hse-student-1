@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Обратная связь — Я — студент ВШЭ</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Обратная связь</h1>
+    <nav>
+      <a href="index.html">Главная</a>
+      <a href="feedback.html" aria-current="page">Обратная связь</a>
+    </nav>
+  </header>
+
+  <main>
+    <form method="post">
+      <p><label for="name">Имя</label><br>
+        <input id="name" name="name" type="text" required></p>
+
+      <p><label for="email">Электронная почта</label><br>
+        <input id="email" name="email" type="email" required></p>
+
+      <p><label for="topic">Тема</label><br>
+        <select id="topic" name="topic">
+          <option value="study">Учёба</option>
+          <option value="site">Сайт</option>
+        </select></p>
+
+      <p><label for="message">Сообщение</label><br>
+        <textarea id="message" name="message" rows="4" required></textarea></p>
+
+      <button type="submit" disabled>Проверить форму</button>
+      <p id="result" role="status"></p>
+    </form>
+  </main>
+
+  <footer>
+    <p>Учебный проект «Я — студент ВШЭ»</p>
+  </footer>
+
+  <script>
+    const form = document.querySelector("form");
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      document.querySelector("#result").textContent = "Поля заполнены. Похоже это страничку делал гений!";
+    });
+
+    form.querySelector("button").disabled = false;
+  </script>
+</body>
+</html>

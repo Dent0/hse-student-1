@@ -1,0 +1,40 @@
+body {
+  max-width: 640px;
+  margin: 24px auto;
+  padding: 16px 24px;
+  font-family: Arial, sans-serif;
+  line-height: 1.5;
+  background: white;
+}
+
+nav a {
+  margin-right: 12px;
+  display: inline-block;
+  padding: 4px 10px;
+  border: 1px solid #17365d;
+}
+
+figure {
+  margin: 16px 0;
+}
+
+figure img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+html {
+  background: #f3f5f8;
+}
+
+h1, h2 {
+  color: #17365d;
+}
+nav a[aria-current="page"] {
+  font-weight: bold;
+}
+
+figcaption {
+  margin-top: 6px; font-size: 0.9rem; color: #555;
+}

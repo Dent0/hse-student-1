@@ -5,6 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Обратная связь — Я — студент ВШЭ</title>
   <link rel="stylesheet" href="style.css">
+  <style>
+    form > p:first-child { margin-top: 0; }
+    #result:empty { display: none; }
+  </style>
 </head>
 <body>
   <header>
@@ -30,9 +34,9 @@
         </select></p>
 
       <p><label for="message">Сообщение</label><br>
-        <textarea id="message" name="message" rows="4" required></textarea></p>
+        <textarea id="message" name="message" rows="4" style="resize: vertical;" required></textarea></p>
 
-      <button type="submit" disabled>Проверить форму</button>
+      <button type="submit" style="margin-top: 0.25rem;" disabled>Проверить форму</button>
       <p id="result" role="status"></p>
     </form>
   </main>

@@ -4,7 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Я — студент ВШЭ</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@5.6.1/dist/maplibre-gl.css">
   <link rel="stylesheet" href="style.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/maplibre-gl@5.6.1/dist/maplibre-gl.js"></script>
+  <script defer src="script.js"></script>
   <style>
     #study figcaption { font-style: italic; }
     .study-list strong { color: #17365d; }
@@ -51,6 +54,13 @@
         <img src="math-stock.jpg" width="480" height="320" alt="Рука пишет мелом математические формулы на доске">
         <figcaption>Математические формулы на доске.</figcaption>
       </figure>
+    </section>
+
+    <section>
+      <h2>ВШЭ на карте</h2>
+      <p>Москва, Мясницкая улица, 20</p>
+      <div id="campus-map" tabindex="0" role="region" aria-label="Интерактивная карта ВШЭ"></div>
+      <p id="map-status" role="status" hidden></p>
     </section>
   </main>
 

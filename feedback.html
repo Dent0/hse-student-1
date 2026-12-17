@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Обратная связь — Я — студент ВШЭ</title>
   <link rel="stylesheet" href="style.css">
+  <script defer src="script.js"></script>
   <style>
     form > p:first-child { margin-top: 0; }
     #result:empty { display: none; }
@@ -20,7 +21,7 @@
   </header>
 
   <main>
-    <form method="post">
+    <form id="feedback-form" method="post">
       <p><label for="name">Имя</label><br>
         <input id="name" name="name" type="text" required></p>
 
@@ -39,21 +40,27 @@
       <button type="submit" style="margin-top: 0.25rem;" disabled>Проверить форму</button>
       <p id="result" role="status"></p>
     </form>
+
+    <section class="chat" aria-labelledby="chat-title">
+      <h2 id="chat-title">Чат с автором</h2>
+      <p>Учебный чат. Сообщения и записи остаются в этой вкладке.</p>
+      <div id="chat-log" role="log" aria-label="История чата" tabindex="0"></div>
+      <form id="chat-form" class="chat-form">
+        <p><label for="chat-message">Сообщение</label>
+          <input id="chat-message" type="text" maxlength="500" placeholder="Например, «Расскажи про учёбу»"></p>
+        <div class="chat-actions">
+          <button type="submit" disabled>Отправить</button>
+          <button id="record-voice" type="button" disabled>Записать голосовое</button>
+          <button id="stop-voice" type="button" disabled>Остановить и отправить</button>
+        </div>
+        <p id="voice-status" role="status"></p>
+      </form>
+    </section>
   </main>
 
   <footer>
     <p>Учебный проект «Я — студент ВШЭ»</p>
   </footer>
 
-  <script>
-    const form = document.querySelector("form");
-
-    form.addEventListener("submit", (event) => {
-      event.preventDefault();
-      document.querySelector("#result").textContent = "Поля заполнены. Похоже это страничку делал гений!";
-    });
-
-    form.querySelector("button").disabled = false;
-  </script>
 </body>
 </html>
